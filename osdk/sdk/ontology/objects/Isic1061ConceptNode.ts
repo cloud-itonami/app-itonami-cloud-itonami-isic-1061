@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic1061SchemeEntry } from './Isic1061SchemeEntry.js';
+import type { Isic1061CrosswalkEdge } from './Isic1061CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,65 +16,60 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FoodSafetyConcern {
+export namespace Isic1061ConceptNode {
   export type PropertyKeys =
-    | 'affectedBatchId'
-    | 'batchId'
-    | 'concernId'
-    | 'concernType'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'detectedAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResolved'
-    | 'resolvedAt'
-    | 'severityLevel'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly affectedBatch: $SingleLinkAccessor<ProductionBatch>;
-    readonly auditEntries: AuditLedgerEntry.ObjectSet;
+    readonly crosswalkEdges: Isic1061CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1061SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AffectedBatchId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly affectedBatchId: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConcernId'
+     *   display name: 'ClassificationCode'
      */
-    readonly concernId: $PropType['string'];
+    readonly classificationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConcernType'
+     *   display name: 'ConceptNodeId'
      */
-    readonly concernType: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DetectedAt'
-     */
-    readonly detectedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -96,21 +91,33 @@ export namespace FoodSafetyConcern {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolvedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly resolvedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'ParentConceptCode'
      */
-    readonly severityLevel: $PropType['integer'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +133,35 @@ export namespace FoodSafetyConcern {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FoodSafetyConcern, FoodSafetyConcern.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1061ConceptNode, Isic1061ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FoodSafetyConcern.Props = keyof FoodSafetyConcern.Props,
-  > = $Osdk.Instance<FoodSafetyConcern, OPTIONS, K>;
+    K extends keyof Isic1061ConceptNode.Props = keyof Isic1061ConceptNode.Props,
+  > = $Osdk.Instance<Isic1061ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FoodSafetyConcern.Props = keyof FoodSafetyConcern.Props,
+    K extends keyof Isic1061ConceptNode.Props = keyof Isic1061ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FoodSafetyConcern extends $ObjectTypeDefinition {
+export interface Isic1061ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FoodSafetyConcern';
-  primaryKeyApiName: 'concernId';
+  apiName: 'Isic1061ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FoodSafetyConcern.ObjectSet;
-    props: FoodSafetyConcern.Props;
-    linksType: FoodSafetyConcern.Links;
-    strictProps: FoodSafetyConcern.StrictProps;
-    requiredProps: 'concernId';
-    apiName: 'FoodSafetyConcern';
-    description: 'An escalated food-safety concern such as mycotoxin contamination or foreign-material detection during grain-mill processing.';
-    displayName: 'Food Safety Concern';
+    objectSet: Isic1061ConceptNode.ObjectSet;
+    props: Isic1061ConceptNode.Props;
+    linksType: Isic1061ConceptNode.Links;
+    strictProps: Isic1061ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic1061ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-1061 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,55 +169,49 @@ export interface FoodSafetyConcern extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      affectedBatch: $ObjectMetadata.Link<ProductionBatch, false>;
-      auditEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic1061CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic1061SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'concernId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AffectedBatchId'
+       *   display name: 'CanonicalLabel'
        */
-      affectedBatchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConcernId'
+       *   display name: 'ClassificationCode'
        */
-      concernId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConcernType'
+       *   display name: 'ConceptNodeId'
        */
-      concernType: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DetectedAt'
-       */
-      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -232,21 +233,33 @@ export interface FoodSafetyConcern extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'HierarchyDepth'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolvedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      resolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'ParentConceptCode'
        */
-      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +273,21 @@ export interface FoodSafetyConcern extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FoodSafetyConcern';
+    rid: 'ri.Isic1061ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'concernId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FoodSafetyConcern = {
+export const Isic1061ConceptNode = {
   type: 'object',
-  apiName: 'FoodSafetyConcern',
+  apiName: 'Isic1061ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'concernId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FoodSafetyConcern',
+    rid: 'ri.Isic1061ConceptNode',
   },
-} satisfies FoodSafetyConcern & { internalDoNotUseMetadata: { rid: string } } as FoodSafetyConcern;
+} satisfies Isic1061ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic1061ConceptNode;

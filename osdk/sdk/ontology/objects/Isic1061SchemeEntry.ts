@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic1061ConceptNode } from './Isic1061ConceptNode.js';
+import type { Isic1061Receipt } from './Isic1061Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,40 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GrainIntakeRecord {
+export namespace Isic1061SchemeEntry {
   export type PropertyKeys =
-    | 'ashContentPercent'
-    | 'batchId'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'grainType'
-    | 'intakeId'
-    | 'moisturePercent'
-    | 'receivedAt'
-    | 'supplierId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'weightKg';
+    | 'validationDigest';
 
   export interface Links {
-    readonly parentBatch: $SingleLinkAccessor<ProductionBatch>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic1061ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic1061Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AshContentPercent'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly ashContentPercent: $PropType['double'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,33 +88,33 @@ export namespace GrainIntakeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GrainType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly grainType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IntakeId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly intakeId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MoisturePercent'
+     *   display name: 'RevisionLabel'
      */
-    readonly moisturePercent: $PropType['double'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceivedAt'
+     *   display name: 'SchemeCode'
      */
-    readonly receivedAt: $PropType['timestamp'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplierId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly supplierId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -115,44 +127,38 @@ export namespace GrainIntakeRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WeightKg'
-     */
-    readonly weightKg: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GrainIntakeRecord, GrainIntakeRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1061SchemeEntry, Isic1061SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GrainIntakeRecord.Props = keyof GrainIntakeRecord.Props,
-  > = $Osdk.Instance<GrainIntakeRecord, OPTIONS, K>;
+    K extends keyof Isic1061SchemeEntry.Props = keyof Isic1061SchemeEntry.Props,
+  > = $Osdk.Instance<Isic1061SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GrainIntakeRecord.Props = keyof GrainIntakeRecord.Props,
+    K extends keyof Isic1061SchemeEntry.Props = keyof Isic1061SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GrainIntakeRecord extends $ObjectTypeDefinition {
+export interface Isic1061SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GrainIntakeRecord';
-  primaryKeyApiName: 'intakeId';
+  apiName: 'Isic1061SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GrainIntakeRecord.ObjectSet;
-    props: GrainIntakeRecord.Props;
-    linksType: GrainIntakeRecord.Links;
-    strictProps: GrainIntakeRecord.StrictProps;
-    requiredProps: 'intakeId';
-    apiName: 'GrainIntakeRecord';
-    description: 'A record of raw grain received at the plant, including quality inspection results and supplier information.';
-    displayName: 'Grain Intake Record';
+    objectSet: Isic1061SchemeEntry.ObjectSet;
+    props: Isic1061SchemeEntry.Props;
+    linksType: Isic1061SchemeEntry.Links;
+    strictProps: Isic1061SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic1061SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-1061).';
+    displayName: 'ISIC-1061 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,30 +166,39 @@ export interface GrainIntakeRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentBatch: $ObjectMetadata.Link<ProductionBatch, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic1061ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic1061Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'intakeId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AshContentPercent'
+       *   display name: 'CanonicalParentScheme'
        */
-      ashContentPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,33 +226,33 @@ export interface GrainIntakeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrainType'
+       *   display name: 'OntologyVerificationState'
        */
-      grainType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IntakeId'
+       *   display name: 'RepositoryAnchorId'
        */
-      intakeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MoisturePercent'
+       *   display name: 'RevisionLabel'
        */
-      moisturePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceivedAt'
+       *   display name: 'SchemeCode'
        */
-      receivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplierId'
+       *   display name: 'SchemeEntryId'
        */
-      supplierId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,28 +265,22 @@ export interface GrainIntakeRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WeightKg'
-       */
-      weightKg: $PropertyDef<'double', 'nullable', 'single'>;
     };
-    rid: 'ri.GrainIntakeRecord';
+    rid: 'ri.Isic1061SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'intakeId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GrainIntakeRecord = {
+export const Isic1061SchemeEntry = {
   type: 'object',
-  apiName: 'GrainIntakeRecord',
+  apiName: 'Isic1061SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'intakeId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GrainIntakeRecord',
+    rid: 'ri.Isic1061SchemeEntry',
   },
-} satisfies GrainIntakeRecord & { internalDoNotUseMetadata: { rid: string } } as GrainIntakeRecord;
+} satisfies Isic1061SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic1061SchemeEntry;
